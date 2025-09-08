@@ -1,0 +1,13 @@
+services:
+  async-worker:
+    build: .
+    environment:
+      - DATABASE_PATH=/app/data/app.db
+      - JOB_RETENTION_DAYS=7
+      - LOG_LEVEL=INFO
+      - LOG_FORMAT=json
+      - APP_NAME=Async Worker Project
+      - DEBUG=false
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
